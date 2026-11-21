@@ -33,7 +33,7 @@ abstract class HostAppearanceActivity : AppCompatActivity() {
     private var changingAppearance = false
 
     override fun attachBaseContext(newBase: Context) {
-        appearance = AppearancePreferences.resolve(newBase, HostAppearanceReader.cached())
+        appearance = AppearancePreferences.resolve(newBase, HostAppearanceReader.cached(newBase))
         delegate.localNightMode = nightMode(appearance)
         super.attachBaseContext(appearance.wrap(newBase))
     }
@@ -47,7 +47,7 @@ abstract class HostAppearanceActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        applyAppearance(AppearancePreferences.resolve(this, HostAppearanceReader.cached()))
+        applyAppearance(AppearancePreferences.resolve(this, HostAppearanceReader.cached(this)))
         val expected = ++refreshGeneration
         val owner = WeakReference(this)
         val application = applicationContext
@@ -55,7 +55,7 @@ abstract class HostAppearanceActivity : AppCompatActivity() {
             val snapshot = HostAppearanceReader.read(application)
             main.post {
                 owner.get()?.takeIf { !it.isFinishing && !it.isDestroyed && it.refreshGeneration == expected }?.let { activity ->
-                    HostAppearanceReader.accept(snapshot)
+                    HostAppearanceReader.accept(application, snapshot)
                     activity.applyAppearance(AppearancePreferences.resolve(application, snapshot))
                 }
             }
@@ -75,7 +75,7 @@ abstract class HostAppearanceActivity : AppCompatActivity() {
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         if (!changingAppearance) {
-            applyAppearance(AppearancePreferences.resolve(this, HostAppearanceReader.cached()), configurationChanged = true)
+            applyAppearance(AppearancePreferences.resolve(this, HostAppearanceReader.cached(this)), configurationChanged = true)
         }
     }
 

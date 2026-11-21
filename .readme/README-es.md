@@ -52,7 +52,7 @@ El plugin gestiona la inspección de paquetes, la instalación y los resultados 
 
 ******
 
-1.2.3 describe las funciones de instalación, gestión de aplicaciones y scripts implementadas a continuación. Esta versión está disponible en [GitHub Releases](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Setup-Installer/releases/tag/v1.2.3) y en el centro de plugins de AutoJs6. La integración requiere AutoJs6 >= 6.8.0 (5299), y la API de scripts `installer` requiere la compilación 5300 o posterior. La cobertura de dispositivos y las validaciones pendientes se registran en [ROADMAP.md](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Setup-Installer/blob/master/ROADMAP.md). Dhizuku, la instalación por notificación y las opciones de scripts para el instalador persistente requieren AutoJs6 6.8.0 compilación 5307 o posterior con el contrato installer V2. La integración básica sigue disponible desde la compilación 5299 y los métodos de scripts V1 desde 5300.
+1.2.4 describe las funciones de instalación, gestión de aplicaciones y scripts implementadas a continuación. Esta versión está disponible en [GitHub Releases](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Setup-Installer/releases/tag/v1.2.4) y en el centro de plugins de AutoJs6. La integración requiere AutoJs6 >= 6.8.0 (5299), y la API de scripts `installer` requiere la compilación 5300 o posterior. La cobertura de dispositivos y las validaciones pendientes se registran en [ROADMAP.md](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Setup-Installer/blob/master/ROADMAP.md). Dhizuku, la instalación por notificación y las opciones de scripts para el instalador persistente requieren AutoJs6 6.8.0 compilación 5307 o posterior con el contrato installer V2. La integración básica sigue disponible desde la compilación 5299 y los métodos de scripts V1 desde 5300.
 
 ******
 
@@ -60,7 +60,7 @@ El plugin gestiona la inspección de paquetes, la instalación y los resultados 
 
 ******
 
-Funciones implementadas en 1.2.3:
+Funciones implementadas en 1.2.4:
 
 - Formatos de paquete: `.apk`, `.apks`, `.xapk`, `.apkm`, `.apkz` y archivos ZIP que contienen APK; los paquetes divididos se seleccionan para el dispositivo; los archivos `.aab` se reconocen y describen pero no se instalan.
 - `none` usa la confirmación de Android. Los ajustes nuevos prueban `shizuku -> root -> dhizuku -> none` para `auto`, según disponibilidad; cada método se puede reordenar o desactivar. Los ajustes guardados con tres métodos conservan su orden relativo y métodos habilitados; Dhizuku se inserta antes de `none`, desactivado. Una elección explícita nunca cambia a otro método.
@@ -279,6 +279,12 @@ Los planes y el progreso del plugin se mantienen como una lista verificable en R
 
 ******
 
+#### v1.2.4
+
+_2026/11/21_
+
+- `Corrección` Problema por el que, con la apariencia siguiendo a AutoJs6 y un idioma o modo oscuro del sistema distintos de los de AutoJs6, las pantallas se mostraban a veces un instante con el idioma y el modo oscuro del sistema (por ejemplo, un destello negro) al abrir una pantalla del plugin o volver a ella, o tras cambiar la apariencia en los ajustes; las notificaciones publicadas durante una instalación en segundo plano también podían pasar al idioma del sistema
+
 #### v1.2.3
 
 _2026/11/20_
@@ -297,15 +303,6 @@ _2026/11/14_
 - `Corrección` El mensaje tras instalar o actualizar correctamente una aplicación sin interfaz que se pueda abrir directamente podía confundirse con un fallo de instalación
 - `Mejora` Diálogo de instalación rediseñado: la información de la aplicación se muestra en una tabla alineada (versión, tamaño, SDK y comparación de firmas) e indica si es una instalación nueva, una actualización, una reinstalación o una versión anterior; los componentes APK, los permisos y las opciones poco usadas quedan plegados por defecto; el texto tiene más interlineado y separación
 - `Mejora` Con el método de autorización automático, el diálogo y el resultado de la instalación muestran el método realmente utilizado (por ejemplo, Shizuku o la confirmación del sistema)
-
-#### v1.2.1
-
-_2026/10/17_
-
-- `Corrección` Completar las traducciones que faltaban en los ajustes de actualización
-- `Corrección` En la interfaz en árabe, 3-Setup Installer ya no aparece invertido como Setup Installer-3
-- `Mejora` Los iconos del centro de plugins usan los tamaños, posiciones, imágenes claras y oscuras y fondos circulares ajustados en Icon Studio, conservando fuentes y parámetros reproducibles
-- `Mejora` Los iconos de información de la aplicación de Android comparten las imágenes y los fondos claros y oscuros de Icon Studio, conservando las imágenes transparentes del centro de plugins y las opciones del lanzador
 
 ##### Para más historial de versiones
 

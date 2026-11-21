@@ -52,7 +52,7 @@
 
 ******
 
-1.2.3 已實作下述安裝, 應用程式管理與腳本功能. 目前版本可從 [GitHub Releases](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Setup-Installer/releases/tag/v1.2.3) 或 AutoJs6 外掛程式中心取得. 宿主接入需要 AutoJs6 >= 6.8.0 (5299), `installer` 腳本 API 需要組建 5300 或更高版本. 裝置覆蓋與餘下驗收記錄在 [ROADMAP.md](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Setup-Installer/blob/master/ROADMAP.md) 中. Dhizuku, 通知欄安裝和持久預設安裝器的腳本選項需要 AutoJs6 6.8.0 組建 5307 或以上及 installer V2 契約. 基本宿主接入仍支援組建 5299, V1 腳本方法從組建 5300 起可用.
+1.2.4 已實作下述安裝, 應用程式管理與腳本功能. 目前版本可從 [GitHub Releases](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Setup-Installer/releases/tag/v1.2.4) 或 AutoJs6 外掛程式中心取得. 宿主接入需要 AutoJs6 >= 6.8.0 (5299), `installer` 腳本 API 需要組建 5300 或更高版本. 裝置覆蓋與餘下驗收記錄在 [ROADMAP.md](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Setup-Installer/blob/master/ROADMAP.md) 中. Dhizuku, 通知欄安裝和持久預設安裝器的腳本選項需要 AutoJs6 6.8.0 組建 5307 或以上及 installer V2 契約. 基本宿主接入仍支援組建 5299, V1 腳本方法從組建 5300 起可用.
 
 ******
 
@@ -60,7 +60,7 @@
 
 ******
 
-1.2.3 已實作的功能:
+1.2.4 已實作的功能:
 
 - 安裝套件格式: `.apk`, `.apks`, `.xapk`, `.apkm`, `.apkz` 以及包含 APK 的 ZIP 壓縮檔; 分包按裝置選擇; `.aab` 檔案只識別與說明, 不安裝.
 - `none` 使用 Android 確認. 新設定的 `auto` 按 `shizuku -> root -> dhizuku -> none` 選擇可用方式, 可調整次序和啟用狀態. 已儲存的舊三項設定保留原相對次序及啟用選擇, Dhizuku 插入 `none` 前但預設停用. 明確指定的授權方式不會改用其他方式.
@@ -279,6 +279,12 @@ minimum host build: 5299 (6.8.0)
 
 ******
 
+#### v1.2.4
+
+_2026/11/21_
+
+- `修復` 外觀跟隨 AutoJs6, 而系統的語言或深色模式與 AutoJs6 不同時, 開啟或返回插件介面, 以及在設定中更改外觀後, 介面偶爾先按系統的語言與深色模式顯示一下 (例如閃過一次黑色背景) 再變回來; 安裝在背景進行時發出的通知也可能改用系統的語言
+
 #### v1.2.3
 
 _2026/11/20_
@@ -297,15 +303,6 @@ _2026/11/14_
 - `修復` 沒有啟動畫面的應用程式安裝或升級成功後, 提示文字容易被誤解為安裝失敗的問題
 - `優化` 重新設計安裝對話框: 應用程式資訊改為對齊的表格 (版本, 大小, SDK, 簽章比對), 並標明新安裝, 更新, 重新安裝或降級; APK 分包, 權限和不常用的選項預設摺疊; 加大文字行距與間距
 - `優化` 授權方式為自動時, 安裝對話框與安裝結果顯示實際採用的方式 (例如 Shizuku 或系統確認)
-
-#### v1.2.1
-
-_2026/10/17_
-
-- `修復` 補齊更新設定中遺漏的多語言翻譯
-- `修復` 阿拉伯語介面中, 3-Setup Installer 不再被倒序顯示成 Setup Installer-3
-- `優化` 外掛程式中心圖示採用統一工作台調整後的尺寸, 位置, 明暗圖稿與圓形底色, 保留可重建原稿和參數
-- `優化` Android 系統應用程式資訊圖示與圖示工作台共用圖稿及明暗底色, 保留外掛程式中心透明圖稿與現有啟動器選項
 
 ##### 更多發行歷史
 

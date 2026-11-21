@@ -45,7 +45,7 @@ class SettingsActivity : SettingsPageActivity() {
         row(R.string.app_settings_theme_color, appearancePreference.color?.let(ThemeColorValue::hex)
             ?: getString(R.string.app_settings_follow_autojs6), R.drawable.ic_settings_theme, "settings-color") {
             prompt = ThemeColorChooser.show(this, appearancePreference.color,
-                HostAppearanceReader.cached()?.primary ?: AppearancePreferences.DEFAULT_COLOR,
+                HostAppearanceReader.cached(this@SettingsActivity)?.primary ?: AppearancePreferences.DEFAULT_COLOR,
                 ThemeColorChooser.Palette(kit.palette.accent, kit.palette.surface, kit.palette.text, kit.palette.muted, kit.palette.outline),
                 ThemeColorChooser.Labels(getString(R.string.app_settings_theme_color), getString(R.string.app_settings_follow_autojs6),
                     getString(R.string.theme_picker_presets), getString(R.string.theme_picker_custom), getString(R.string.theme_picker_input),

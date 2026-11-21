@@ -52,7 +52,7 @@
 
 ******
 
-1.2.3 已实现下述安装, 应用管理与脚本功能. 当前版本可从 [GitHub Releases](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Setup-Installer/releases/tag/v1.2.3) 或 AutoJs6 插件中心获取. 宿主接入需要 AutoJs6 >= 6.8.0 (5299), `installer` 脚本 API 需要构建 5300 或更高版本. 设备覆盖与剩余验收记录在 [ROADMAP.md](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Setup-Installer/blob/master/ROADMAP.md) 中. Dhizuku, 通知栏安装和持久默认安装器的脚本选项需要 AutoJs6 6.8.0 构建 5307 或以上及 installer V2 契约. 基础宿主接入仍支持构建 5299, V1 脚本方法从构建 5300 起可用.
+1.2.4 已实现下述安装, 应用管理与脚本功能. 当前版本可从 [GitHub Releases](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Setup-Installer/releases/tag/v1.2.4) 或 AutoJs6 插件中心获取. 宿主接入需要 AutoJs6 >= 6.8.0 (5299), `installer` 脚本 API 需要构建 5300 或更高版本. 设备覆盖与剩余验收记录在 [ROADMAP.md](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Setup-Installer/blob/master/ROADMAP.md) 中. Dhizuku, 通知栏安装和持久默认安装器的脚本选项需要 AutoJs6 6.8.0 构建 5307 或以上及 installer V2 契约. 基础宿主接入仍支持构建 5299, V1 脚本方法从构建 5300 起可用.
 
 ******
 
@@ -60,7 +60,7 @@
 
 ******
 
-1.2.3 已实现的功能:
+1.2.4 已实现的功能:
 
 - 安装包格式: `.apk`, `.apks`, `.xapk`, `.apkm`, `.apkz` 以及包含 APK 的 ZIP 压缩包; 分包按设备选择; `.aab` 文件只识别与说明, 不安装.
 - `none` 使用 Android 确认. 新配置的 `auto` 按 `shizuku -> root -> dhizuku -> none` 选择可用方式, 可调整顺序和启用状态. 已保存的旧三项配置保留原相对顺序及启用选择, Dhizuku 插入 `none` 前但默认禁用. 显式指定的授权方式不回退.
@@ -279,6 +279,12 @@ minimum host build: 5299 (6.8.0)
 
 ******
 
+#### v1.2.4
+
+_2026/11/21_
+
+- `修复` 外观跟随 AutoJs6, 而系统的语言或夜间模式与 AutoJs6 不同时, 打开或回到插件界面, 以及在设置中更改外观后, 界面偶尔先按系统的语言与夜间模式显示一下 (例如闪过一次黑色背景) 再变回来; 安装在后台进行时发出的通知也可能改用系统的语言
+
 #### v1.2.3
 
 _2026/11/20_
@@ -297,15 +303,6 @@ _2026/11/14_
 - `修复` 没有启动界面的应用安装或升级成功后, 提示文案容易被误解为安装失败的问题
 - `优化` 重新设计安装对话框: 应用信息改为对齐的表格 (版本, 大小, SDK, 签名比对), 并标明新安装, 更新, 重新安装或降级; APK 分包, 权限和不常用的选项默认折叠; 加大文字行距与间距
 - `优化` 授权方式为自动时, 安装对话框与安装结果显示实际采用的方式 (例如 Shizuku 或系统确认)
-
-#### v1.2.1
-
-_2026/10/17_
-
-- `修复` 补齐更新设置中遗漏的多语言翻译
-- `修复` 阿拉伯语界面中, 3-Setup Installer 不再被倒序显示成 Setup Installer-3
-- `优化` 插件中心图标采用统一工作台调整后的尺寸, 位置, 亮暗图稿与圆形底色, 保留可重建原稿和参数
-- `优化` Android 系统应用信息图标与图标工作台共用图稿和亮暗底色, 保留插件中心透明图稿及现有启动器选项
 
 ##### 更多发行历史
 

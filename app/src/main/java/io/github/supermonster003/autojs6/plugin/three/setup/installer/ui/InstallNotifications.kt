@@ -492,7 +492,7 @@ internal object InstallNotifications {
         runCatching { manager(context).cancel(tag, id) }
     }
 
-    private fun localized(context: Context) = AppearancePreferences.resolve(context, HostAppearanceReader.cached()).wrap(context)
+    private fun localized(context: Context) = AppearancePreferences.resolve(context, HostAppearanceReader.cached(context)).wrap(context)
     private fun manager(context: Context) = context.getSystemService(NotificationManager::class.java)
     private fun progressTag(token: String) = "installation.progress:$token"
     private fun resultTag(token: String) = "installation.result:$token"

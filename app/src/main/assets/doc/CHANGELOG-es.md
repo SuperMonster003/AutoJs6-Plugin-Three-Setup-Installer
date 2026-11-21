@@ -4,6 +4,12 @@
 
 ******
 
+# v1.2.4
+
+###### 2026/11/21
+
+* `Corrección` Problema por el que, con la apariencia siguiendo a AutoJs6 y un idioma o modo oscuro del sistema distintos de los de AutoJs6, las pantallas se mostraban a veces un instante con el idioma y el modo oscuro del sistema (por ejemplo, un destello negro) al abrir una pantalla del plugin o volver a ella, o tras cambiar la apariencia en los ajustes; las notificaciones publicadas durante una instalación en segundo plano también podían pasar al idioma del sistema
+
 # v1.2.3
 
 ###### 2026/11/20
