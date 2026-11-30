@@ -22,8 +22,8 @@ internal data class AppearancePreferences(
             else -> host?.language ?: systemLanguage
         }
         val dark = when (darkMode) {
-            "light" -> false
-            "dark" -> true
+            LIGHT -> false
+            DARK -> true
             FOLLOW_SYSTEM -> systemDark
             else -> host?.dark ?: systemDark
         }
@@ -47,9 +47,11 @@ internal data class AppearancePreferences(
         const val DEFAULT_COLOR: Int = -0x2153 // #FFDEAD, the host's default seed.
         const val FOLLOW_HOST = "host"
         const val FOLLOW_SYSTEM = "system"
+        const val LIGHT = "light"
+        const val DARK = "dark"
         private const val OPAQUE = -0x1000000
         val LANGUAGES = listOf(FOLLOW_HOST, FOLLOW_SYSTEM, "zh-Hans", "zh-Hant-HK", "zh-Hant-TW", "en", "fr", "es", "ja", "ko", "ru", "ar")
-        val DARK_MODES = listOf(FOLLOW_HOST, FOLLOW_SYSTEM, "light", "dark")
+        val DARK_MODES = listOf(FOLLOW_HOST, FOLLOW_SYSTEM, LIGHT, DARK)
 
         fun read(context: Context): AppearancePreferences = runCatching {
             val prefs = file(context).all
