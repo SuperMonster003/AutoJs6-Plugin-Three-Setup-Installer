@@ -179,7 +179,7 @@ let installWithProfileResets = source => installer.installAsync(source, {
 });
 ```
 
-Источником может быть путь, `file://` или доступный для чтения URI `content://`. Массив задаёт независимые элементы, а `{ splits: [...] }` устанавливает одно приложение. `session(...)` запускается сразу; возвращаемый объект поддерживает `cancel()` и `wait()`. Синхронные вызовы могут выбросить `InstallerError` и запрещены в потоке UI. Это относится также к чтению `installer.status`, созданию `installer.session(...)` и вызову `session.wait()`. Используйте методы Async в потоке UI либо выполняйте синхронные операции в рабочем потоке скрипта. Объект сеанса можно использовать только в создавшем его потоке скрипта. Обрабатывайте отклонение Promise и проверяйте `ok` и `error` каждого результата пакета. При отсутствии или несовместимости плагина возвращается `PLUGIN_UNAVAILABLE`. `setDefault` сообщает, достигнуто ли запрошенное состояние, включая сброс выбора по умолчанию. `app.uninstall` остаётся переходом к системному удалению; для привилегированных параметров используйте `installer.uninstall`. Все параметры и события описаны в [документации installer API](https://docs.autojs6.com/#/installer).
+Источником может быть путь, `file://` или доступный для чтения URI `content://`. Массив задаёт независимые элементы, а `{ splits: [...] }` устанавливает одно приложение. `session(...)` запускается сразу; возвращаемый объект поддерживает `cancel()` и `wait()`. Синхронные вызовы могут выбросить `InstallerError` и запрещены в потоке UI. Это относится также к чтению `installer.status`, созданию `installer.session(...)` и вызову `session.wait()`. Используйте методы Async в потоке UI либо выполняйте синхронные операции в рабочем потоке скрипта. Объект сеанса можно использовать только в создавшем его потоке скрипта. Обрабатывайте отклонение Promise и проверяйте `ok` и `error` каждого результата пакета. При отсутствии или несовместимости плагина возвращается `PLUGIN_UNAVAILABLE`. `setDefault` сообщает, достигнуто ли запрошенное состояние, включая сброс выбора по умолчанию. `app.uninstall` остаётся переходом к системному удалению; для привилегированных параметров используйте `installer.uninstall`. Все параметры и события описаны в [документации installer API](https://supermonster003.github.io/AutoJs6-Documentation/#/installer).
 
 Dhizuku, установка через уведомления и параметры постоянного установщика в скриптах требуют AutoJs6 6.8.0, сборка 5307 или новее, с контрактом установщика V2. Базовая интеграция с хостом доступна со сборки 5299, методы скриптов V1 - со сборки 5300.
 
@@ -384,7 +384,7 @@ app/src/main/res/raw-*/plugin_instruction.md
 ******
 
 - Проект AutoJs6: https://github.com/SuperMonster003/AutoJs6
-- Документация AutoJs6: https://docs.autojs6.com
-- Документация модуля установщика: https://docs.autojs6.com/#/installer
+- Документация AutoJs6: https://supermonster003.github.io/AutoJs6-Documentation
+- Документация модуля установщика: https://supermonster003.github.io/AutoJs6-Documentation/#/installer
 - InstallerX и InstallerX Revived (архитектурный ориентир, GPL-3.0, код не используется): https://github.com/iamr0s/InstallerX, https://github.com/wxxsfxyzm/InstallerX-Revived
 - Уведомления о сторонних компонентах: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Setup-Installer/blob/master/THIRD_PARTY_NOTICES.md

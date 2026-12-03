@@ -35,7 +35,7 @@ try {
 - Sans `interaction`, le mode est `auto`: l'installation est silencieuse si une autorisation privilégiée est disponible, sinon Android demande une confirmation.
 - Un tableau lance une installation par lots et renvoie les résultats dans l'ordre des sources; vérifiez `ok` et `error` pour chaque élément. `installAsync` renvoie une Promise et peut être utilisé sur le thread UI.
 - `installer.inspect(source)` lit seulement le nom du paquet, la version et d'autres informations, sans installer.
-- Toutes les options et tous les événements sont décrits dans [Documentation AutoJs6 > installer](https://docs.autojs6.com/#/installer).
+- Toutes les options et tous les événements sont décrits dans [Documentation AutoJs6 > installer](https://supermonster003.github.io/AutoJs6-Documentation/#/installer).
 
 ### Prérequis
 

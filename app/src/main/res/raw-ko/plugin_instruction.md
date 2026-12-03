@@ -35,7 +35,7 @@ try {
 - `interaction`을 생략하면 `auto`이며, 특권 권한 부여 방식이 허용되어 있으면 무음으로 설치하고 그렇지 않으면 Android가 확인을 요청합니다.
 - 배열을 전달하면 일괄 설치가 되며 소스 순서대로 결과를 반환합니다. 항목마다 `ok`와 `error`를 확인하세요. `installAsync`는 Promise를 반환하며 UI 스레드에서도 사용할 수 있습니다.
 - `installer.inspect(source)`는 패키지 이름, 버전 등의 정보만 읽고 설치하지 않습니다.
-- 전체 옵션과 이벤트는 [AutoJs6 문서 > installer](https://docs.autojs6.com/#/installer)를 참고하세요.
+- 전체 옵션과 이벤트는 [AutoJs6 문서 > installer](https://supermonster003.github.io/AutoJs6-Documentation/#/installer)를 참고하세요.
 
 ### 요구 사항
 

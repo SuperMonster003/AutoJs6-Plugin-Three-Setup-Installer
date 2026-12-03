@@ -179,7 +179,7 @@ let installWithProfileResets = source => installer.installAsync(source, {
 });
 ```
 
-يمكن أن يكون المصدر مسارا أو `file://` أو URI من نوع `content://` متاحا للقراءة. تمثل المصفوفة عناصر مستقلة, بينما يثبت `{ splits: [...] }` تطبيقا واحدا. تبدأ `session(...)` فور إنشائها, ويدعم الكائن المعاد `cancel()` و`wait()`. قد ترمي الاستدعاءات المتزامنة `InstallerError`, ولا يسمح بها على خيط UI. يشمل ذلك أيضا قراءة `installer.status` وإنشاء `installer.session(...)` واستدعاء `session.wait()`. استخدم طرق Async على خيط UI أو نفذ العمليات المتزامنة على خيط عمل للبرنامج النصي. يجب استخدام كائن الجلسة فقط على خيط البرنامج النصي الذي أنشأه. عالج رفض Promise وافحص `ok` و`error` لكل نتيجة في الدفعة. غياب الإضافة أو عدم توافقها يبلغ `PLUGIN_UNAVAILABLE`. تعيد `setDefault` ما إذا تحققت الحالة المطلوبة, بما فيها مسح الاختيار الافتراضي. تبقى `app.uninstall` اختصار المضيف لإزالة النظام; استخدم `installer.uninstall` للخيارات ذات الصلاحيات. راجع [توثيق installer API](https://docs.autojs6.com/#/installer) لجميع الخيارات والأحداث.
+يمكن أن يكون المصدر مسارا أو `file://` أو URI من نوع `content://` متاحا للقراءة. تمثل المصفوفة عناصر مستقلة, بينما يثبت `{ splits: [...] }` تطبيقا واحدا. تبدأ `session(...)` فور إنشائها, ويدعم الكائن المعاد `cancel()` و`wait()`. قد ترمي الاستدعاءات المتزامنة `InstallerError`, ولا يسمح بها على خيط UI. يشمل ذلك أيضا قراءة `installer.status` وإنشاء `installer.session(...)` واستدعاء `session.wait()`. استخدم طرق Async على خيط UI أو نفذ العمليات المتزامنة على خيط عمل للبرنامج النصي. يجب استخدام كائن الجلسة فقط على خيط البرنامج النصي الذي أنشأه. عالج رفض Promise وافحص `ok` و`error` لكل نتيجة في الدفعة. غياب الإضافة أو عدم توافقها يبلغ `PLUGIN_UNAVAILABLE`. تعيد `setDefault` ما إذا تحققت الحالة المطلوبة, بما فيها مسح الاختيار الافتراضي. تبقى `app.uninstall` اختصار المضيف لإزالة النظام; استخدم `installer.uninstall` للخيارات ذات الصلاحيات. راجع [توثيق installer API](https://supermonster003.github.io/AutoJs6-Documentation/#/installer) لجميع الخيارات والأحداث.
 
 تتطلب Dhizuku والتثبيت عبر الإشعارات وخيارات المثبت الدائم في السكربتات AutoJs6 6.8.0 بالبناء 5307 أو أحدث مع عقد المثبت V2. يبقى التكامل الأساسي متاحا من البناء 5299, وطرق السكربت V1 من البناء 5300.
 
@@ -384,7 +384,7 @@ app/src/main/res/raw-*/plugin_instruction.md
 ******
 
 - مشروع AutoJs6: https://github.com/SuperMonster003/AutoJs6
-- توثيق AutoJs6: https://docs.autojs6.com
-- توثيق وحدة المثبت: https://docs.autojs6.com/#/installer
+- توثيق AutoJs6: https://supermonster003.github.io/AutoJs6-Documentation
+- توثيق وحدة المثبت: https://supermonster003.github.io/AutoJs6-Documentation/#/installer
 - InstallerX و InstallerX Revived (مرجع معماري, GPL-3.0, دون إعادة استخدام أي كود): https://github.com/iamr0s/InstallerX, https://github.com/wxxsfxyzm/InstallerX-Revived
 - إشعارات الجهات الخارجية: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Setup-Installer/blob/master/THIRD_PARTY_NOTICES.md

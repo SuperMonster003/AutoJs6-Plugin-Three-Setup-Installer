@@ -35,7 +35,7 @@ try {
 - Without `interaction` the mode is `auto`: it installs silently when a privileged authorization is available, otherwise Android asks for confirmation.
 - Passing an array installs in a batch and returns results in the order of the sources; check `ok` and `error` for each item. `installAsync` returns a Promise and can be used on the UI thread.
 - `installer.inspect(source)` only reads the package name, version and other information, without installing.
-- See [AutoJs6 documentation > installer](https://docs.autojs6.com/#/installer) for all options and events.
+- See [AutoJs6 documentation > installer](https://supermonster003.github.io/AutoJs6-Documentation/#/installer) for all options and events.
 
 ### Requirements
 

@@ -35,7 +35,7 @@ try {
 - `interaction` を省略すると `auto` になり, 特権の認証方法が許可されていればサイレントでインストールし, そうでなければ Android が確認を求めます.
 - 配列を渡すと一括インストールになり, ソースの順に結果を返します. 各項目の `ok` と `error` を確認してください. `installAsync` は Promise を返し, UI スレッドでも使えます.
 - `installer.inspect(source)` はパッケージ名やバージョンなどの情報を読み取るだけで, インストールはしません.
-- すべてのオプションとイベントは [AutoJs6 ドキュメント > installer](https://docs.autojs6.com/#/installer) を参照してください.
+- すべてのオプションとイベントは [AutoJs6 ドキュメント > installer](https://supermonster003.github.io/AutoJs6-Documentation/#/installer) を参照してください.
 
 ### 動作要件
 

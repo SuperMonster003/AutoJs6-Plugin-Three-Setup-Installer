@@ -179,7 +179,7 @@ let installWithProfileResets = source => installer.installAsync(source, {
 });
 ```
 
-ソースにはパス, `file://`, 読み取り可能な `content://` URI を指定できます. 配列は独立した一括項目, `{ splits: [...] }` は 1 つのアプリの分割ファイルです. `session(...)` は作成時に開始し, 戻り値は `cancel()` と `wait()` を提供します. 同期呼び出しは `InstallerError` を投げる場合があり, UI スレッドでは使えません. `installer.status` の読み取り, `installer.session(...)` の作成, `session.wait()` の呼び出しも同様です. UI スレッドでは Async メソッドを使用するか, スクリプトのワーカースレッドで同期処理を実行してください. セッションオブジェクトは作成したスクリプトスレッドでのみ使用できます. Promise の拒否を処理し, 一括結果ごとの `ok` と `error` を確認してください. プラグインがない場合や非互換の場合は `PLUGIN_UNAVAILABLE` です. `setDefault` は既定設定の解除も含め, 要求した状態になったかを返します. `app.uninstall` は従来のシステム削除への入口です. 特権オプションには `installer.uninstall` を使用してください. 全オプションとイベントは [installer API ドキュメント](https://docs.autojs6.com/#/installer) を参照してください.
+ソースにはパス, `file://`, 読み取り可能な `content://` URI を指定できます. 配列は独立した一括項目, `{ splits: [...] }` は 1 つのアプリの分割ファイルです. `session(...)` は作成時に開始し, 戻り値は `cancel()` と `wait()` を提供します. 同期呼び出しは `InstallerError` を投げる場合があり, UI スレッドでは使えません. `installer.status` の読み取り, `installer.session(...)` の作成, `session.wait()` の呼び出しも同様です. UI スレッドでは Async メソッドを使用するか, スクリプトのワーカースレッドで同期処理を実行してください. セッションオブジェクトは作成したスクリプトスレッドでのみ使用できます. Promise の拒否を処理し, 一括結果ごとの `ok` と `error` を確認してください. プラグインがない場合や非互換の場合は `PLUGIN_UNAVAILABLE` です. `setDefault` は既定設定の解除も含め, 要求した状態になったかを返します. `app.uninstall` は従来のシステム削除への入口です. 特権オプションには `installer.uninstall` を使用してください. 全オプションとイベントは [installer API ドキュメント](https://supermonster003.github.io/AutoJs6-Documentation/#/installer) を参照してください.
 
 Dhizuku, 通知インストール, 永続的な既定インストーラーのスクリプトオプションには installer V2 と AutoJs6 6.8.0 ビルド 5307 以降が必要です. 基本的なホスト連携はビルド 5299, V1 スクリプトは 5300 以降を引き続きサポートします.
 
@@ -384,7 +384,7 @@ app/src/main/res/raw-*/plugin_instruction.md
 ******
 
 - AutoJs6 プロジェクト: https://github.com/SuperMonster003/AutoJs6
-- AutoJs6 ドキュメント: https://docs.autojs6.com
-- インストーラーモジュールのドキュメント: https://docs.autojs6.com/#/installer
+- AutoJs6 ドキュメント: https://supermonster003.github.io/AutoJs6-Documentation
+- インストーラーモジュールのドキュメント: https://supermonster003.github.io/AutoJs6-Documentation/#/installer
 - InstallerX と InstallerX Revived (アーキテクチャの参考, GPL-3.0, コードの再利用なし): https://github.com/iamr0s/InstallerX, https://github.com/wxxsfxyzm/InstallerX-Revived
 - サードパーティ通知: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Setup-Installer/blob/master/THIRD_PARTY_NOTICES.md

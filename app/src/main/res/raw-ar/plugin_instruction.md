@@ -35,7 +35,7 @@ try {
 - دون `interaction` يكون الوضع `auto`: يثبت بصمت عند توفر تفويض مميز, وإلا يطلب Android التأكيد.
 - تمرير مصفوفة يثبت دفعة واحدة ويعيد النتائج بترتيب المصادر; افحص `ok` و`error` لكل عنصر. تعيد `installAsync` كائن Promise ويمكن استخدامها في خيط الواجهة.
 - تقرأ `installer.inspect(source)` اسم الحزمة والإصدار وغيرها من المعلومات فقط, دون تثبيت.
-- للاطلاع على جميع الخيارات والأحداث راجع [وثائق AutoJs6 > installer](https://docs.autojs6.com/#/installer).
+- للاطلاع على جميع الخيارات والأحداث راجع [وثائق AutoJs6 > installer](https://supermonster003.github.io/AutoJs6-Documentation/#/installer).
 
 ### المتطلبات
 

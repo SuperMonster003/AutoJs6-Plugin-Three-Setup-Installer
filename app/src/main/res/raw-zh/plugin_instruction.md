@@ -35,7 +35,7 @@ try {
 - 不写 `interaction` 时为 `auto`: 已授权特权方式时静默安装, 否则由 Android 请求确认.
 - 传入数组为批量安装, 返回与来源顺序对应的结果, 请逐项检查 `ok` 与 `error`; `installAsync` 返回 Promise, 可以在 UI 线程中使用.
 - `installer.inspect(source)` 只读取安装包的包名, 版本等信息, 不安装.
-- 完整的选项与事件见 [AutoJs6 文档 > installer](https://docs.autojs6.com/#/installer).
+- 完整的选项与事件见 [AutoJs6 文档 > installer](https://supermonster003.github.io/AutoJs6-Documentation/#/installer).
 
 ### 运行要求
 

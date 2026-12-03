@@ -179,7 +179,7 @@ let installWithProfileResets = source => installer.installAsync(source, {
 });
 ```
 
-Une source peut être un chemin, une URI `file://` ou une URI `content://` lisible. Un tableau représente des éléments indépendants; `{ splits: [...] }` installe une seule application. `session(...)` démarre immédiatement; l'objet retourné propose `cancel()` et `wait()`. Les appels synchrones peuvent lever `InstallerError` et sont interdits sur le thread UI. Cela concerne aussi la lecture de `installer.status`, la création de `installer.session(...)` et l'appel de `session.wait()`. Utilisez les méthodes Async sur le thread UI, ou exécutez les opérations synchrones sur un thread de travail du script. Un objet session doit être utilisé uniquement sur le thread du script qui l'a créé. Gérez les rejets des Promise et vérifiez `ok` et `error` pour chaque résultat du lot. Un plugin absent ou incompatible produit `PLUGIN_UNAVAILABLE`. `setDefault` indique si l'état demandé a été atteint, y compris l'effacement du choix par défaut. `app.uninstall` reste le raccourci système de l'hôte; utilisez `installer.uninstall` pour les options privilégiées. Consultez la [documentation API installer](https://docs.autojs6.com/#/installer) pour les options et événements.
+Une source peut être un chemin, une URI `file://` ou une URI `content://` lisible. Un tableau représente des éléments indépendants; `{ splits: [...] }` installe une seule application. `session(...)` démarre immédiatement; l'objet retourné propose `cancel()` et `wait()`. Les appels synchrones peuvent lever `InstallerError` et sont interdits sur le thread UI. Cela concerne aussi la lecture de `installer.status`, la création de `installer.session(...)` et l'appel de `session.wait()`. Utilisez les méthodes Async sur le thread UI, ou exécutez les opérations synchrones sur un thread de travail du script. Un objet session doit être utilisé uniquement sur le thread du script qui l'a créé. Gérez les rejets des Promise et vérifiez `ok` et `error` pour chaque résultat du lot. Un plugin absent ou incompatible produit `PLUGIN_UNAVAILABLE`. `setDefault` indique si l'état demandé a été atteint, y compris l'effacement du choix par défaut. `app.uninstall` reste le raccourci système de l'hôte; utilisez `installer.uninstall` pour les options privilégiées. Consultez la [documentation API installer](https://supermonster003.github.io/AutoJs6-Documentation/#/installer) pour les options et événements.
 
 Dhizuku, l'installation par notification et les options de scripts pour l'installateur persistant nécessitent AutoJs6 6.8.0 compilation 5307 ou ultérieure avec le contrat installer V2. L'intégration de base reste disponible dès la compilation 5299, et les méthodes de scripts V1 dès 5300.
 
@@ -384,7 +384,7 @@ Le code du projet est publié sous la [Mozilla Public License 2.0](https://githu
 ******
 
 - Projet AutoJs6: https://github.com/SuperMonster003/AutoJs6
-- Documentation AutoJs6: https://docs.autojs6.com
-- Documentation du module installer: https://docs.autojs6.com/#/installer
+- Documentation AutoJs6: https://supermonster003.github.io/AutoJs6-Documentation
+- Documentation du module installer: https://supermonster003.github.io/AutoJs6-Documentation/#/installer
 - InstallerX et InstallerX Revived (référence d'architecture, GPL-3.0, aucun code réutilisé): https://github.com/iamr0s/InstallerX, https://github.com/wxxsfxyzm/InstallerX-Revived
 - Avis de tiers: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Setup-Installer/blob/master/THIRD_PARTY_NOTICES.md

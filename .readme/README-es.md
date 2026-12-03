@@ -179,7 +179,7 @@ let installWithProfileResets = source => installer.installAsync(source, {
 });
 ```
 
-Un origen puede ser una ruta, una URI `file://` o una URI `content://` legible. Un array contiene elementos independientes; `{ splits: [...] }` instala una sola aplicación. `session(...)` comienza inmediatamente y devuelve un objeto con `cancel()` y `wait()`. Las llamadas síncronas pueden lanzar `InstallerError` y no se permiten en el hilo UI. Esto también se aplica a leer `installer.status`, crear `installer.session(...)` y llamar a `session.wait()`. Usa métodos Async en el hilo UI o ejecuta las operaciones síncronas en un hilo de trabajo del script. El objeto de sesión solo debe usarse en el hilo del script que lo creó. Gestiona los rechazos de Promise y comprueba `ok` y `error` en cada resultado del lote. Un plugin ausente o incompatible informa `PLUGIN_UNAVAILABLE`. `setDefault` indica si se alcanzó el estado solicitado, incluido quitar el valor predeterminado. `app.uninstall` sigue siendo el acceso al desinstalador del sistema; usa `installer.uninstall` para las opciones privilegiadas. Consulta las opciones y eventos en la [documentación de installer](https://docs.autojs6.com/#/installer).
+Un origen puede ser una ruta, una URI `file://` o una URI `content://` legible. Un array contiene elementos independientes; `{ splits: [...] }` instala una sola aplicación. `session(...)` comienza inmediatamente y devuelve un objeto con `cancel()` y `wait()`. Las llamadas síncronas pueden lanzar `InstallerError` y no se permiten en el hilo UI. Esto también se aplica a leer `installer.status`, crear `installer.session(...)` y llamar a `session.wait()`. Usa métodos Async en el hilo UI o ejecuta las operaciones síncronas en un hilo de trabajo del script. El objeto de sesión solo debe usarse en el hilo del script que lo creó. Gestiona los rechazos de Promise y comprueba `ok` y `error` en cada resultado del lote. Un plugin ausente o incompatible informa `PLUGIN_UNAVAILABLE`. `setDefault` indica si se alcanzó el estado solicitado, incluido quitar el valor predeterminado. `app.uninstall` sigue siendo el acceso al desinstalador del sistema; usa `installer.uninstall` para las opciones privilegiadas. Consulta las opciones y eventos en la [documentación de installer](https://supermonster003.github.io/AutoJs6-Documentation/#/installer).
 
 Dhizuku, la instalación por notificación y las opciones de scripts para el instalador persistente requieren AutoJs6 6.8.0 compilación 5307 o posterior con el contrato installer V2. La integración básica sigue disponible desde la compilación 5299 y los métodos de scripts V1 desde 5300.
 
@@ -384,7 +384,7 @@ El código del proyecto se distribuye bajo la [Mozilla Public License 2.0](https
 ******
 
 - Proyecto AutoJs6: https://github.com/SuperMonster003/AutoJs6
-- Documentación de AutoJs6: https://docs.autojs6.com
-- Documentación del módulo installer: https://docs.autojs6.com/#/installer
+- Documentación de AutoJs6: https://supermonster003.github.io/AutoJs6-Documentation
+- Documentación del módulo installer: https://supermonster003.github.io/AutoJs6-Documentation/#/installer
 - InstallerX e InstallerX Revived (referencia de arquitectura, GPL-3.0, sin código reutilizado): https://github.com/iamr0s/InstallerX, https://github.com/wxxsfxyzm/InstallerX-Revived
 - Avisos de terceros: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Setup-Installer/blob/master/THIRD_PARTY_NOTICES.md
