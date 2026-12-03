@@ -91,7 +91,7 @@
   "p_plugin_interface": "المعلومات التالية موجهة لمطوري مضيف AutoJs6 والمكونات الإضافية; يستخدم المضيف هذه المعرفات لاكتشاف المكون الإضافي والتفاوض على التوافق",
   "p_contract_service": "تستجيب `ThreeSetupInstallerPluginService` للإجراء `{{ plugin_service_action }}` (category `{{ plugin_service_category }}`) وتنفذ اتفاقية installer-api الخاصة بالمضيف `{{ plugin_aidl_interface }}`. تستجيب `ThreeSetupInstallerPluginInfoService` للإجراء `{{ plugin_info_action }}` بكائن PluginInfo. يتيح `WakeActivity` للمضيف تنشيط الإضافة.",
   "h3_roadmap": "خارطة الطريق",
-  "p_roadmap": "تدار خطط المكون الإضافي وتقدمه كقائمة قابلة للتحقق في ROADMAP.md, منظمة حسب المرحلة مع معايير القبول ومستويات الأدلة. تعبر البنود غير المحددة عن النية لا عن القدرات الحالية; والنقاش عبر Issues موضع ترحيب.",
+  "p_roadmap": "القدرات المكتملة للمكون الإضافي مدونة كقائمة قابلة للتحقق في ROADMAP.md, منظمة حسب المرحلة مع معايير القبول ومستويات الأدلة.",
   "text_link_roadmap": "عرض ROADMAP.md",
   "h3_release_history": "سجل الإصدارات",
   "h5_for_more_release_history": "لمزيد من سجل الإصدارات",

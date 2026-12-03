@@ -91,7 +91,7 @@
   "p_plugin_interface": "以下の情報は AutoJs6 ホストおよびプラグインの開発者向けです. ホストはこれらの識別子を使ってプラグインを検出し, 互換性を交渉します",
   "p_contract_service": "`ThreeSetupInstallerPluginService` は `{{ plugin_service_action }}` (category `{{ plugin_service_category }}`) に応答し, ホストの installer-api 契約 `{{ plugin_aidl_interface }}` を実装します. `ThreeSetupInstallerPluginInfoService` は `{{ plugin_info_action }}` に PluginInfo で応答します. `WakeActivity` はホストによるプラグインの有効化に使われます.",
   "h3_roadmap": "ロードマップ",
-  "p_roadmap": "プラグインの計画と進捗は ROADMAP.md にチェック可能なリストとして管理され, 段階ごとに受け入れ基準と証拠レベルが付いています. 未チェックの項目は現在の機能ではなく意図を表します. Issues での議論を歓迎します.",
+  "p_roadmap": "プラグインの完成済みの機能は ROADMAP.md にチェック可能なリストとして記録され, 段階ごとに受け入れ基準と証拠レベルが付いています.",
   "text_link_roadmap": "ROADMAP.md を見る",
   "h3_release_history": "リリース履歴",
   "h5_for_more_release_history": "さらに詳しいリリース履歴",

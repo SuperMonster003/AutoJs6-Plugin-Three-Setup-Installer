@@ -91,7 +91,7 @@
   "p_plugin_interface": "Les informations suivantes s'adressent aux développeurs de l'hôte AutoJs6 et de plugins ; l'hôte utilise ces identifiants pour découvrir le plugin et négocier la compatibilité",
   "p_contract_service": "`ThreeSetupInstallerPluginService` répond à `{{ plugin_service_action }}` (category `{{ plugin_service_category }}`) et implémente le contrat installer-api de l'hôte `{{ plugin_aidl_interface }}`. `ThreeSetupInstallerPluginInfoService` répond à `{{ plugin_info_action }}` avec PluginInfo. `WakeActivity` permet à l'hôte d'activer le plugin.",
   "h3_roadmap": "Feuille de route",
-  "p_roadmap": "Les plans et l'avancement du plugin sont tenus sous forme de liste cochable dans ROADMAP.md, organisée par phase avec des critères d'acceptation et des niveaux de preuve. Les éléments non cochés expriment une intention et non une capacité actuelle ; les discussions via Issues sont les bienvenues.",
+  "p_roadmap": "Les capacités achevées du plugin sont consignées sous forme de liste cochable dans ROADMAP.md, organisée par phase avec des critères d'acceptation et des niveaux de preuve.",
   "text_link_roadmap": "Voir ROADMAP.md",
   "h3_release_history": "Historique des versions",
   "h5_for_more_release_history": "Pour plus d'historique des versions",

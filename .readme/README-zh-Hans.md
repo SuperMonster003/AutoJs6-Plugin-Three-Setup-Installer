@@ -269,7 +269,7 @@ minimum host build: 5299 (6.8.0)
 
 ******
 
-插件的规划与进度以可勾选清单的形式维护在 ROADMAP.md 中, 按阶段组织并附有验收条件与证据等级. 未勾选条目表达的是意图而非当前能力; 欢迎通过 Issues 讨论.
+插件的已完成能力以可勾选清单的形式记录在 ROADMAP.md 中, 按阶段组织并附有验收条件与证据等级.
 
 - [查看 ROADMAP.md](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Setup-Installer/blob/master/ROADMAP.md)
 

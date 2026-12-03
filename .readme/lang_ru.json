@@ -91,7 +91,7 @@
   "p_plugin_interface": "Следующая информация предназначена разработчикам хоста AutoJs6 и плагинов; хост использует эти идентификаторы для обнаружения плагина и согласования совместимости",
   "p_contract_service": "`ThreeSetupInstallerPluginService` отвечает на `{{ plugin_service_action }}` (category `{{ plugin_service_category }}`) и реализует контракт хоста installer-api `{{ plugin_aidl_interface }}`. `ThreeSetupInstallerPluginInfoService` отвечает на `{{ plugin_info_action }}` объектом PluginInfo. `WakeActivity` позволяет хосту активировать плагин.",
   "h3_roadmap": "Дорожная карта",
-  "p_roadmap": "Планы и прогресс плагина ведутся в виде списка с отметками в ROADMAP.md, организованного по этапам с критериями приемки и уровнями доказательств. Неотмеченные пункты выражают намерение, а не текущие возможности; обсуждение через Issues приветствуется.",
+  "p_roadmap": "Завершенные возможности плагина записаны в виде списка с отметками в ROADMAP.md, организованного по этапам с критериями приемки и уровнями доказательств.",
   "text_link_roadmap": "Открыть ROADMAP.md",
   "h3_release_history": "История выпусков",
   "h5_for_more_release_history": "Полная история выпусков",

@@ -269,7 +269,7 @@ minimum host build: 5299 (6.8.0)
 
 ******
 
-플러그인의 계획과 진행 상황은 ROADMAP.md에 체크 가능한 목록으로 관리되며, 단계별로 수락 기준과 증거 수준이 함께 기록됩니다. 체크되지 않은 항목은 현재 기능이 아니라 의도를 나타냅니다. Issues를 통한 논의를 환영합니다.
+플러그인의 완료된 기능은 ROADMAP.md에 체크 가능한 목록으로 기록되어 있으며, 단계별로 수락 기준과 증거 수준이 함께 기록됩니다.
 
 - [ROADMAP.md 보기](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Setup-Installer/blob/master/ROADMAP.md)
 
