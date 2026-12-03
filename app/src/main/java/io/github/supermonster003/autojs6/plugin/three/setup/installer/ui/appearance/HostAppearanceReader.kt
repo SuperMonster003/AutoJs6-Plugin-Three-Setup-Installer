@@ -27,6 +27,7 @@ internal object HostAppearanceReader {
     private const val KEY_DARK = "dark"
     private const val KEY_PRIMARY = "primary"
     private const val KEY_ACCENT = "accent"
+    private const val KEY_FOLLOWS_SYSTEM = "followsSystem"
     private const val OPAQUE = -0x1000000
     @Volatile private var last: HostAppearance? = null
     @Volatile private var loaded = false
@@ -45,7 +46,7 @@ internal object HostAppearanceReader {
     @Synchronized
     fun cached(context: Context): HostAppearance? {
         if (!loaded) {
-            last = runCatching { fromStored(prefs(context).all) }.getOrNull()
+            last = runCatching { fromStored(prefs(context).all)?.atProcessStart() }.getOrNull()
             loaded = true
         }
         return last
@@ -62,18 +63,23 @@ internal object HostAppearanceReader {
             if (value != null) {
                 editor.putString(KEY_LANGUAGE, value.language).putBoolean(KEY_DARK, value.dark)
                     .putInt(KEY_PRIMARY, value.primary).putInt(KEY_ACCENT, value.accent)
+                    .putBoolean(KEY_FOLLOWS_SYSTEM, value.followsSystem)
             }
             editor.apply()
         }
     }
 
-    /** The stored copy, or null when a part is missing or malformed. */
+    /**
+     * The stored copy, or null when a part is missing or malformed; a copy stored before the policy was kept does not
+     * follow the system.
+     */
     internal fun fromStored(values: Map<String, *>): HostAppearance? {
         val language = (values[KEY_LANGUAGE] as? String)?.takeIf(::validLanguage) ?: return null
         val dark = values[KEY_DARK] as? Boolean ?: return null
         val primary = values[KEY_PRIMARY] as? Int ?: return null
         val accent = values[KEY_ACCENT] as? Int ?: return null
-        return HostAppearance(language, dark, primary or OPAQUE, accent or OPAQUE)
+        val followsSystem = values[KEY_FOLLOWS_SYSTEM] as? Boolean ?: false
+        return HostAppearance(language, dark, primary or OPAQUE, accent or OPAQUE, followsSystem)
     }
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
@@ -84,8 +90,13 @@ internal object HostAppearanceReader {
             Locale.Builder().setLanguageTag(language).build().language.isNotEmpty()
     }.getOrDefault(false)
 
+    /** The source of [read]; device tests replace it to stand for an AutoJs6 that follows the system or does not answer. */
+    @Volatile internal var reader: (Context) -> HostAppearance? = ::readHost
+
     /** Must run on [worker]; keeps no Activity reference, and closes the unstable client. */
-    fun read(context: Context): HostAppearance? = runCatching {
+    fun read(context: Context): HostAppearance? = reader(context)
+
+    private fun readHost(context: Context): HostAppearance? = runCatching {
         context.applicationContext.contentResolver.acquireUnstableContentProviderClient(Uri.parse(C.CONTENT_URI))?.use { provider ->
             provider.call(C.METHOD_GET_SETTINGS, null, null)?.let(::decode)
         }
@@ -101,6 +112,7 @@ internal object HostAppearanceReader {
         val language = requireNotNull(value.getString(C.KEY_RESOLVED_LANGUAGE_TAG))
         require(validLanguage(language))
         HostAppearance(language, value.getBoolean(C.KEY_DARK_MODE_ACTIVE),
-            value.getInt(C.KEY_THEME_COLOR_PRIMARY) or -0x1000000, value.getInt(C.KEY_THEME_COLOR_ACCENT) or -0x1000000)
+            value.getInt(C.KEY_THEME_COLOR_PRIMARY) or -0x1000000, value.getInt(C.KEY_THEME_COLOR_ACCENT) or -0x1000000,
+            value.getString(C.KEY_DARK_MODE_POLICY) == C.DARK_MODE_FOLLOW_SYSTEM)
     }.getOrNull()
 }

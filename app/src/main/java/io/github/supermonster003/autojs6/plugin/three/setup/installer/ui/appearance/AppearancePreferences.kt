@@ -5,8 +5,31 @@ import android.content.res.Configuration
 import android.content.res.Resources
 import java.util.Locale
 
-/** A read-only host snapshot or the resolved appearance of this plugin. Colors keep their seed. */
-internal data class HostAppearance(val language: String, val dark: Boolean, val primary: Int, val accent: Int)
+/**
+ * A read-only host snapshot or the resolved appearance of this plugin. Colors keep their seed.
+ * [followsSystem] is set only on a host snapshot of an AutoJs6 that follows the system (Splash Q4): its night mode is then
+ * recorded as automatic, and a new process takes the system's for it ([atProcessStart]).
+ */
+internal data class HostAppearance(
+    val language: String,
+    val dark: Boolean,
+    val primary: Int,
+    val accent: Int,
+    val followsSystem: Boolean = false,
+)
+
+/**
+ * Whether the system is dark for this process; a process started under a recorded night mode sees that mode here.
+ */
+internal fun systemDark(): Boolean =
+    Resources.getSystem().configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+
+/**
+ * A stored host snapshot as a new process starts from it (Splash Q4): of an AutoJs6 that follows the system only the
+ * policy is kept, its night mode is the system's now, which may have changed since the snapshot was stored.
+ */
+internal fun HostAppearance.atProcessStart(systemNight: () -> Boolean = ::systemDark): HostAppearance =
+    if (followsSystem) copy(dark = systemNight()) else this
 
 /** Independent plugin preferences. P3 consumes them; their settings UI belongs to P5. */
 internal data class AppearancePreferences(
